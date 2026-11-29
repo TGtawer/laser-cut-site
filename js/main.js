@@ -2,8 +2,8 @@
 (function () {
   'use strict';
 
-  // TODO(#8) Список форматов должен совпадать с accept в index.html и allowed_ext в config.php
-  var ALLOWED_EXT = ['dxf', 'step', 'stp', 'iges', 'igs'];
+  // Список форматов должен совпадать с accept в index.html и allowed_ext в config.php
+  var ALLOWED_EXT = ['dxf', 'step', 'stp', 'iges', 'igs', 'pdf'];
   var MAX_FILES = 10;
   var MAX_TOTAL = 20 * 1024 * 1024; // 20 МБ суммарно
   var PHONE_TEXT = '+7 (914) 790-21-95';
@@ -239,7 +239,7 @@
       });
       renderFiles();
       if (rejected.length) {
-        setError('files', 'Формат не подходит: ' + rejected.join(', ') + '. Принимаем DXF, STEP, IGES.');
+        setError('files', 'Формат не подходит: ' + rejected.join(', ') + '. Принимаем DXF, STEP, IGES и PDF.');
       } else {
         setError('files', validateFiles());
       }

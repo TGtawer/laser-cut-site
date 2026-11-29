@@ -445,7 +445,7 @@ $config = require $configPath;
 $limits = (array) ($config['limits'] ?? []);
 $maxFiles = (int) ($limits['max_files'] ?? 10);
 $maxTotal = (int) ($limits['max_total_bytes'] ?? 20 * 1024 * 1024);
-$allowedExt = array_map('strtolower', (array) ($limits['allowed_ext'] ?? ['dxf', 'step', 'stp', 'iges', 'igs']));
+$allowedExt = array_map('strtolower', (array) ($limits['allowed_ext'] ?? ['dxf', 'step', 'stp', 'iges', 'igs', 'pdf']));
 $maxTotalText = formatSize($maxTotal);
 
 // Если запрос больше post_max_size, PHP молча отбрасывает и поля, и файлы

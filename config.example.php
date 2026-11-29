@@ -44,8 +44,8 @@ return [
     'limits' => [
         'max_files'       => 10,
         'max_total_bytes' => 20 * 1024 * 1024, // 20 МБ суммарно. Хостинг должен разрешать такой размер (.user.ini)
-        // TODO(#8) Должно совпадать с accept в index.html и ALLOWED_EXT в js/main.js
-        'allowed_ext'     => ['dxf', 'step', 'stp', 'iges', 'igs'],
+        // Должно совпадать с accept в index.html и ALLOWED_EXT в js/main.js
+        'allowed_ext'     => ['dxf', 'step', 'stp', 'iges', 'igs', 'pdf'],
     ],
 
     'antispam' => [
