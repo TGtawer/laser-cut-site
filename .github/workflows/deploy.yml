@@ -1,0 +1,35 @@
+name: Deploy to Timeweb
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency: timeweb-production
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Upload site over SSH
+        env:
+          HOST: ${{ secrets.TIMEWEB_HOST }}
+          USER: ${{ secrets.TIMEWEB_USER }}
+          SITE_PATH: ${{ secrets.TIMEWEB_PATH }}
+          SSH_KEY: ${{ secrets.TIMEWEB_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.TIMEWEB_KNOWN_HOSTS }}
+        run: |
+          install -d -m 700 ~/.ssh
+          umask 077
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/timeweb_deploy
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          rsync -av --delay-updates \
+            -e 'ssh -i ~/.ssh/timeweb_deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes' \
+            index.html privacy.html send.php robots.txt sitemap.xml .user.ini css js assets \
+            "$USER@$HOST:$SITE_PATH/"
