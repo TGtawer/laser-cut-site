@@ -1,12 +1,12 @@
 <?php
 /**
- * ТСМ ДВ — обработчик формы заявки.
+ * ТСМ ДВ – обработчик формы заявки.
  *
  * Принимает POST (multipart/form-data) из js/main.js, проверяет данные и файлы
  * и отправляет заявку на почту (SMTP Яндекса) и/или в Telegram.
  * Отвечает JSON: {"ok": bool, "message": string, "errors"?: {поле: текст}}.
  *
- * Настройки лежат в config.php (образец — config.example.php).
+ * Настройки лежат в config.php (образец – config.example.php).
  * Нужен PHP 7.4+ с расширениями mbstring и openssl, для Telegram ещё curl.
  */
 
@@ -156,7 +156,7 @@ final class SmtpMailer
 
     /**
      * @param string[] $recipients
-     * @param array<int, string|array{file: string}> $parts  строки пишутся как есть, ['file' => путь] — файл в base64
+     * @param array<int, string|array{file: string}> $parts  строки пишутся как есть, ['file' => путь] – файл в base64
      */
     public function send(string $from, array $recipients, array $parts): void
     {
@@ -293,7 +293,7 @@ final class SmtpMailer
         $response = '';
         while (($line = fgets($this->socket, 1024)) !== false) {
             $response .= $line;
-            // Многострочный ответ: "250-...", последняя строка — "250 ..."
+            // Многострочный ответ: "250-...", последняя строка – "250 ..."
             if (!isset($line[3]) || $line[3] !== '-') {
                 break;
             }
@@ -437,7 +437,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
 
 $configPath = __DIR__ . '/config.php';
 if (!is_file($configPath)) {
-    error_log('[send.php] Нет config.php — скопируйте config.example.php и заполните');
+    error_log('[send.php] Нет config.php – скопируйте config.example.php и заполните');
     fail(500, 'Форма временно не работает. Позвоните нам: ' . PHONE_TEXT . '.');
 }
 $config = require $configPath;
@@ -450,7 +450,7 @@ $maxTotalText = formatSize($maxTotal);
 
 // Если запрос больше post_max_size, PHP молча отбрасывает и поля, и файлы
 if ((int) ($_SERVER['CONTENT_LENGTH'] ?? 0) > 0 && !$_POST && !$_FILES) {
-    fail(413, "Файлы слишком большие: суммарно не больше $maxTotalText.", ['files' => "Суммарный размер файлов — не больше $maxTotalText."]);
+    fail(413, "Файлы слишком большие: суммарно не больше $maxTotalText.", ['files' => "Суммарный размер файлов – не больше $maxTotalText."]);
 }
 
 // Антиспам 1: поле-ловушка. Боту отвечаем «успехом», чтобы он не подбирал обход.
@@ -530,7 +530,7 @@ if (!isset($errors['files'])) {
     if (count($files) > $maxFiles) {
         $errors['files'] = "Можно прикрепить не больше $maxFiles файлов.";
     } elseif ($totalSize > $maxTotal) {
-        $errors['files'] = "Суммарный размер файлов — не больше $maxTotalText.";
+        $errors['files'] = "Суммарный размер файлов – не больше $maxTotalText.";
     }
 }
 
@@ -548,17 +548,17 @@ $text = implode("\n", [
     '',
     'Имя: ' . $name,
     'Телефон: ' . $phone,
-    'E-mail: ' . ($email !== '' ? $email : '—'),
-    'Услуга: ' . ($service !== '' ? $service : '—'),
+    'E-mail: ' . ($email !== '' ? $email : '–'),
+    'Услуга: ' . ($service !== '' ? $service : '–'),
     '',
     'Комментарий:',
-    $comment !== '' ? $comment : '—',
+    $comment !== '' ? $comment : '–',
     '',
     'Файлы: ' . ($files ? count($files) . "\n" . implode("\n", $fileLines) : 'нет'),
     '',
     'Отправлено: ' . date('d.m.Y H:i') . ' (время Владивостока)',
 ]);
-$subject = 'Заявка с сайта' . ($service !== '' ? ': ' . $service : '') . ' — ' . $name;
+$subject = 'Заявка с сайта' . ($service !== '' ? ': ' . $service : '') . ' – ' . $name;
 // Reply-To только для ASCII-адресов, кириллический адрес останется в тексте письма
 $replyTo = ($email !== '' && preg_match('/^[\x21-\x7E]+$/', $email)) ? $email : '';
 

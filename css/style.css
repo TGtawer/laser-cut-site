@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ТСМ ДВ — стили лендинга. Mobile-first.
+   ТСМ ДВ – стили лендинга. Mobile-first.
    Брейкпоинты: 480 / 640 / 768 / 1080 / 1180 (меню в строку)
    ========================================================================== */
 
@@ -248,7 +248,7 @@ a:hover { color: var(--accent-hover); }
 .burger:hover { border-color: rgba(255, 255, 255, 0.5); }
 .burger .icon { width: 22px; height: 22px; }
 
-/* Мобильное меню — панель под шапкой */
+/* Мобильное меню – панель под шапкой */
 .nav {
   display: none;
   position: fixed;
@@ -467,18 +467,16 @@ a:hover { color: var(--accent-hover); }
 
 @media (min-width: 640px) {
   .services { grid-template-columns: repeat(2, 1fr); gap: 20px; }
-  /* Нечётная последняя карточка — на всю ширину, чтобы ряд не обрывался */
+}
+@media (640px <= width < 1080px) {
+  /* Нечётная последняя карточка – на всю ширину, чтобы ряд не обрывался */
   .service:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
-/* По 3 карточки в ряд на сетке из 6 колонок. Если в последнем ряду
-   остаётся 2 карточки — они делят его пополам, если 1 — занимает весь ряд */
+/* Две карточки резки в первом ряду, остальные три – во втором */
 @media (min-width: 1080px) {
   .services { grid-template-columns: repeat(6, 1fr); }
-  .service,
-  .service:last-child:nth-child(odd) { grid-column: span 2; }
-  .service:nth-last-child(2):nth-child(3n+1),
-  .service:last-child:nth-child(3n+2) { grid-column: span 3; }
-  .service:last-child:nth-child(3n+1) { grid-column: 1 / -1; }
+  .service { grid-column: span 2; }
+  .service:nth-child(-n+2) { grid-column: span 3; }
 }
 
 /* ---------- Оборудование ---------- */
@@ -504,7 +502,7 @@ a:hover { color: var(--accent-hover); }
 .spec-list dt { color: var(--on-dark-muted); }
 .spec-list dd { margin: 0; font-weight: 600; text-align: right; }
 
-/* Та же сетка, что у услуг: по 3 в ряд, неполный последний ряд растягивается */
+/* По 3 карточки в ряд, неполный последний ряд растягивается */
 @media (min-width: 768px) {
   .equipment { grid-template-columns: repeat(6, 1fr); gap: 20px; }
   .spec-card { grid-column: span 2; }
