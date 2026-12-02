@@ -441,6 +441,13 @@ a:hover { color: var(--accent-hover); }
 .services { display: grid; gap: 16px; }
 
 .service { display: flex; flex-direction: column; padding: 24px; }
+.service__photo { display: block; margin-bottom: 16px; }
+.service__photo img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
 .service__title { font-size: 1.125rem; }
 .service__desc { margin: 8px 0 24px; color: var(--text-muted); }
 
