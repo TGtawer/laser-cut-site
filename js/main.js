@@ -1,4 +1,4 @@
-/* ТСМ ДВ — скрипты лендинга. Без зависимостей. */
+/* ТСМ ДВ – скрипты лендинга. Без зависимостей. */
 (function () {
   'use strict';
 
@@ -179,7 +179,7 @@
 
     function validateFiles() {
       if (files.length > MAX_FILES) return 'Можно прикрепить не больше ' + MAX_FILES + ' файлов.';
-      if (totalSize() > MAX_TOTAL) return 'Суммарный размер файлов — не больше 20 МБ. Уберите часть файлов или пришлите их на почту.';
+      if (totalSize() > MAX_TOTAL) return 'Суммарный размер файлов – не больше 20 МБ. Уберите часть файлов или пришлите их на почту.';
       return '';
     }
 
@@ -335,7 +335,7 @@
       var data = new FormData(form);
       data.delete('files[]');
       files.forEach(function (file) { data.append('files[]', file, file.name); });
-      // Сколько секунд прошло с загрузки страницы — для антиспам-проверки на сервере
+      // Сколько секунд прошло с загрузки страницы – для антиспам-проверки на сервере
       data.set('t', String(Math.round(performance.now() / 1000)));
       data.set('phone', formatPhone(form.elements.phone.value));
 

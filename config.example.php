@@ -20,7 +20,7 @@ return [
         'smtp' => [
             'host'     => 'smtp.yandex.ru',
             'port'     => 465,
-            'secure'   => 'ssl', // 'ssl' — порт 465; 'tls' — STARTTLS, порт 587
+            'secure'   => 'ssl', // 'ssl' – порт 465; 'tls' – STARTTLS, порт 587
             'username' => 'tcm.dv-laser25@ya.ru',
             // Пароль приложения, а не пароль от ящика:
             //  1) Яндекс ID → Безопасность → Пароли приложений → создать для «Почты»;
